@@ -180,7 +180,7 @@ html.js [data-a=scale].in{clip-path:inset(0 0 0 0 round 16px);transform:none}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
-.portrait{aspect-ratio:4/5;border-radius:20px;background:#57565B url(media/me.jpg) 56% 30%/cover;box-shadow:0 50px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.portrait{aspect-ratio:4/5;border-radius:20px;background:#57565B url(me.jpg) 56% 30%/cover;box-shadow:0 50px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
 .portrait .badge{position:absolute;left:-16px;bottom:30px;z-index:3;background:var(--blue);color:#fff;padding:12px 18px;border-radius:12px;font-weight:800;transform:translateZ(60px);box-shadow:0 20px 40px -10px rgba(37,99,235,.8)}
 .about p{color:#BAC4D6;font-size:17px;max-width:36em}
 .about h2{margin-bottom:22px}
@@ -296,9 +296,9 @@ footer{background:var(--ink);padding:56px max(5vw,16px) 30px;border-top:1px soli
 
 <!-- HOME -->
 <div class="page" data-page="home" id="home">
- <section class="hero" data-img="media/me.jpg" data-f=".56,.22">
+ <section class="hero" data-img="me.jpg" data-f=".56,.22">
   <div class="bgglow"></div>
-  <canvas class="gl" style="--img:url(media/me.jpg)" role="img" aria-label="Portrait of Waris Adebayo"></canvas>
+  <canvas class="gl" style="--img:url(me.jpg)" role="img" aria-label="Portrait of Waris Adebayo"></canvas>
   <div class="hin">
    <span class="avail"><i></i>Available for new projects</span>
    <h1 data-a="words">AI films and ads that feel real.</h1>
@@ -312,7 +312,7 @@ footer{background:var(--ink);padding:56px max(5vw,16px) 30px;border-top:1px soli
   <div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
 
   <section id="work" aria-label="Selected work">
-   <div class="room" id="room"><div class="img" style="background-image:url(media/room.jpg)"></div></div>
+   <div class="room" id="room"><div class="img" style="background-image:url(room.jpg)"></div></div>
    <div class="whead"><div><h2 data-a="words">Selected work</h2><p data-a="up" style="--d:.2s">Drag the wall, or use the arrows, then open any film.</p></div><a class="btn ghost" href="#contact" data-a="up" style="--d:.3s">Start a project like this</a></div>
    <div class="stage" id="stage" tabindex="0" aria-label="3D gallery of projects. Use left and right arrow keys to browse, Enter to open."><div class="ring" id="ring"></div></div>
    <div>
@@ -356,9 +356,9 @@ footer{background:var(--ink);padding:56px max(5vw,16px) 30px;border-top:1px soli
 
 <!-- SERVICES -->
 <div class="page" data-page="services" id="services">
- <section class="hero" data-img="media/services.jpg" data-f=".5,.4">
+ <section class="hero" data-img="services.jpg" data-f=".5,.4">
   <div class="bgglow"></div>
-  <canvas class="gl" style="--img:url(media/services.jpg)" role="img" aria-label="Stills from Waris Adebayo's AI videos"></canvas>
+  <canvas class="gl" style="--img:url(services.jpg)" role="img" aria-label="Stills from Waris Adebayo's AI videos"></canvas>
   <div class="hin">
    <span class="avail"><i></i>8 services, one creator</span>
    <h1 data-a="words">Services that stop the scroll.</h1>
@@ -379,9 +379,9 @@ footer{background:var(--ink);padding:56px max(5vw,16px) 30px;border-top:1px soli
 
 <!-- CONTACT -->
 <div class="page" data-page="contact" id="contact">
- <section class="hero" data-img="media/me.jpg" data-f=".6,.22">
+ <section class="hero" data-img="me.jpg" data-f=".6,.22">
   <div class="bgglow"></div>
-  <canvas class="gl" style="--img:url(media/me.jpg)" role="img" aria-label="Portrait of Waris Adebayo"></canvas>
+  <canvas class="gl" style="--img:url(me.jpg)" role="img" aria-label="Portrait of Waris Adebayo"></canvas>
   <div class="hin">
    <span class="avail"><i></i>Replies within a day</span>
    <h1 data-a="words">Let's make your next video.</h1>
@@ -625,7 +625,7 @@ const solid = () => topbar.classList.toggle("solid", scrollY > 40);
 const ring = document.getElementById("ring"), stage = document.getElementById("stage"), work = document.getElementById("work"), room = document.getElementById("room");
 const items = P.length < 10 ? [...P, ...P] : P;
 const n = items.length, step = 360 / n;
-ring.innerHTML = items.map((p, i) => `<div class="card" data-i="${i}"><video muted loop playsinline preload="none" poster="media/${esc(p.id)}.jpg" src="media/${esc(p.id)}-loop.mp4"></video><b>${esc(p.t)}</b></div>`).join("");
+ring.innerHTML = items.map((p, i) => `<div class="card" data-i="${i}"><video muted loop playsinline preload="none" poster="${esc(p.id)}.jpg" src="${esc(p.id)}-loop.mp4"></video><b>${esc(p.t)}</b></div>`).join("");
 const cards = [...ring.children], lift = cards.map(() => 0);
 let hovered = -1;
 cards.forEach((c, i) => { c.addEventListener("pointerenter", () => hovered = i); c.addEventListener("pointerleave", () => { if (hovered === i) hovered = -1; }); });
@@ -683,7 +683,7 @@ stage.addEventListener("keydown", e => {
 function flyOpen(card, id) {
  if (reduce) { location.hash = "work-" + id; return; }
  const b = card.getBoundingClientRect(), f = document.createElement("div");
- f.className = "fly"; f.style.backgroundImage = `url(media/${id}.jpg)`;
+ f.className = "fly"; f.style.backgroundImage = `url(${id}.jpg)`;
  Object.assign(f.style, {left: b.left + "px", top: b.top + "px", width: b.width + "px", height: b.height + "px"});
  document.body.appendChild(f);
  const a = f.animate([{transform: "perspective(900px) rotateY(0deg)", left: b.left + "px", top: b.top + "px", width: b.width + "px", height: b.height + "px", borderRadius: "12px"},
@@ -749,7 +749,7 @@ function show(i) {
  document.getElementById("ptag").textContent = p.tag;
  document.getElementById("pdesc").textContent = p.d;
  document.getElementById("pdl").innerHTML = [["Category", p.cat], ["Format", p.fmt], ["Length", p.len], ["Made with", "Google Flow and AI editing tools"], ["Year", "2026"]].map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
- pm.innerHTML = `<video controls playsinline preload="metadata" poster="media/${esc(p.id)}.jpg" src="media/${esc(p.id)}.mp4"></video><img src="media/${esc(p.id)}-s1.jpg" alt="${esc(p.t)} still" loading="lazy"><img src="media/${esc(p.id)}-s2.jpg" alt="${esc(p.t)} still" loading="lazy">`;
+ pm.innerHTML = `<video controls playsinline preload="metadata" poster="${esc(p.id)}.jpg" src="${esc(p.id)}.mp4"></video><img src="${esc(p.id)}-s1.jpg" alt="${esc(p.t)} still" loading="lazy"><img src="${esc(p.id)}-s2.jpg" alt="${esc(p.t)} still" loading="lazy">`;
  [...pm.children].forEach(el => mio.observe(el));
  pm.scrollTop = 0; proj.scrollTop = 0;
  proj.classList.add("open"); document.body.style.overflow = "hidden";
